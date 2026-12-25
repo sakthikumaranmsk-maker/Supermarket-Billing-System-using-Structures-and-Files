@@ -1,0 +1,65 @@
+# Supermarket-Billing-System-using-Structures-and-Files
+Menu-driven C billing system using structures and file handling to manage inventory, search or restock items, validate stock, calculate GST, deduct quantities, and save bills persistently across runs.
+
+## Project Description
+
+A menu-driven Supermarket Billing System written in C using structures, functions, pointers to structures, and binary/text file handling. The program allows store staff to manage inventory persistently in a binary file (`items.dat`), prevent duplicate item IDs and invalid inputs, update stock quantities automatically during restocking and billing, calculate 5% GST, print an itemised invoice, and save the latest bill to a text file (`last_bill.txt`).
+
+## Features
+
+- **Add Item:** Adds a new product with a unique ID, single-word name, unit price (INR), and opening stock.
+- **Display Inventory:** Lists all stored items in a formatted table with available stock counts.
+- **Search Item:** Looks up a specific item by ID and displays its details.
+- **Restock Item:** Updates an existing item's stock count directly in the binary file using `fseek()`.
+- **Generate Bill:** Builds a customer cart, validates stock availability, merges duplicate line items, deducts sold quantities from `items.dat`, calculates subtotal + 5% GST + grand total, prints the invoice, and exports it to `last_bill.txt`.
+- **Input & Error Validation:** Guards against duplicate IDs, negative/zero prices, insufficient stock, missing files, and invalid menu inputs.
+
+## Repository Structure
+
+```text
+.
+├── supermarket_billing.c   # Complete C source code
+├── README.md               # Project documentation
+├── .gitignore              # Ignores compiled binaries and runtime data files
+└── screenshots/            # Output screenshots (add your terminal screenshots here)
+```
+
+## How to Compile and Run
+
+### Prerequisites
+- GCC (MinGW on Windows, or GCC/Clang on Linux and macOS)
+
+### Compilation
+```bash
+gcc -Wall -Wextra -std=c11 supermarket_billing.c -o supermarket_billing
+```
+
+### Execution
+- **Linux / macOS:**
+  ```bash
+  ./supermarket_billing
+  ```
+- **Windows (Command Prompt / PowerShell):**
+  ```cmd
+  supermarket_billing.exe
+  ```
+
+## Output Screenshots
+
+Create a `screenshots/` folder in this repository, capture screenshots of each main operation (Add Item, Display Inventory, Search/Restock, Generate Bill), and update the image links below:
+
+| Operation | Screenshot |
+| :--- | :--- |
+| Main Menu & Add Item | `![Add Item](screenshots/add_item.png)` |
+| Display Inventory | `![Display Inventory](screenshots/inventory.png)` |
+| Generate Customer Bill | `![Generate Bill](screenshots/bill.png)` |
+
+## Team Members
+
+| No. | Name | Register Number | Contribution |
+| :---: | :--- | :--- | :--- |
+| 1 | [Student Name 1] | [Register No. 1] | Menu loop, data structures, add & display functions |
+| 2 | [Student Name 2] | [Register No. 2] | Billing logic, stock deduction with `fseek()`, invoice formatting |
+| 3 | [Student Name 3] | [Register No. 3] | Search/restock features, testing, report & GitHub documentation |
+
+**Course Faculty:** [Faculty Name]
